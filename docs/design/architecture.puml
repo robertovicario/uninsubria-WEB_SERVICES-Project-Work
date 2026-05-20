@@ -1,0 +1,77 @@
+@startuml
+
+' =========================
+' Settings
+' =========================
+
+!theme plain
+title "\nArchitecture\n"
+top to bottom direction
+' left to right direction
+
+skinparam linetype ortho
+
+' =========================
+' Entities
+' =========================
+
+actor User
+
+node "\nNGINX API Gateway\nPort 80\n" as nginx {
+    interface "/" as end_root
+    interface "/login" as end_login
+    interface "/dashboard" as end_dashboard
+    interface "/static" as end_static
+    interface "/logout" as end_logout
+    interface "/auth/api" as end_api_auth
+    interface "/health" as end_nginx_health
+}
+
+cloud "\nRender Infrastructure\n" {
+    node "\nFrontend Service\nPort 8000\n" {
+        component "app-frontend" as frontend
+        artifact "Dockerfile.frontend" as df_front
+        artifact "frontend/env/app.env" as env_front
+        database "Static" as frontend_static
+        df_front --> frontend
+        env_front --> frontend
+        frontend --> frontend_static
+    }
+
+    node "\nAuthentication Service\nPort 8001\n" {
+        component "app-auth" as auth
+        artifact "Dockerfile.auth" as df_auth
+        artifact "backend/auth/env/app.env" as env_auth
+        database "Users" as auth_db
+        df_auth --> auth
+        env_auth --> auth
+        auth --> auth_db
+    }
+
+    node "\nDashboard Service\nPort 8002\n" {
+        component "app-dashboard" as dashboard
+        artifact "Dockerfile.dashboard" as df_dash
+        artifact "backend/dashboard/env/app.env" as env_dash
+        df_dash --> dashboard
+        env_dash --> dashboard
+    }
+}
+
+' =========================
+' Relationships
+' =========================
+
+User --> nginx : HTTP Requests
+end_root --> end_login : 302 Redirect
+end_login ..> frontend
+end_dashboard ..> frontend
+end_static ..> frontend
+end_api_auth ..> auth
+end_logout --> end_login
+end_nginx_health --> User : 200 OK
+auth ..> frontend
+dashboard ..> frontend
+
+' -------------------------
+
+@enduml

@@ -1,3 +1,5 @@
 fastapi
 jinja2
+prometheus-fastapi-instrumentator
+slowapi
 uvicorn

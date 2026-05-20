@@ -46,6 +46,11 @@ bash cmd.sh setup
 
 Once the setup process is complete, the project will be accessible at `http://localhost/`.
 
+Observability services are also started with the project:
+
+- Prometheus: `http://localhost:9090`
+- Grafana: `http://localhost:3000` (`admin` / `admin`)
+
 ### `debug`
 
 During development, you will often need to recompile the frontend or backend code. The following command is a lightweight version of `setup`: it rebuilds only the essential project resources required to launch the application:

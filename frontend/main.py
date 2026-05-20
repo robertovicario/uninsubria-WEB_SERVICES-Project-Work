@@ -5,7 +5,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
+from prometheus_fastapi_instrumentator import Instrumentator
+from slowapi import Limiter
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
+from slowapi.extension import _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
 import json
 import os
 
@@ -60,7 +65,11 @@ app.mount(
 # Routers
 app.include_router(templates.router)
 
-# Middleware
+# Observability
+if 'OBSERVABILITY' in os.environ:
+    Instrumentator().instrument(app).expose(app)
+
+# Middleware (CORS)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['*'],
@@ -69,6 +78,19 @@ app.add_middleware(
     allow_headers=['Content-Type']
 )
 
+# Middleware (Rate Limiting)
+limiter = Limiter(
+    key_func=get_remote_address,
+    default_limits=['60/minute']
+)
+app.state.limiter = limiter
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler
+)
+app.add_middleware(SlowAPIMiddleware)
+
+# Middleware (Security Headers)
 @app.middleware('http')
 async def add_security_headers(request, call_next):
     response = await call_next(request)
@@ -91,6 +113,7 @@ def setup():
     app.state.CONFIG = CONFIG
 
 # Health Check
+@limiter.exempt
 @app.get('/health')
 def health():
     return {'status': 'ok'}
