@@ -1,3 +1,3 @@
 FROM nginx:alpine
 
-COPY ./nginx/config/dev.conf /etc/nginx/nginx.conf
+COPY ./infra/nginx/config/dev.conf /etc/nginx/nginx.conf

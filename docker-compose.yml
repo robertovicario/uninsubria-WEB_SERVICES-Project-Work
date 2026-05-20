@@ -37,7 +37,7 @@ services:
         container_name: "nginx"
         image: nginx:alpine
         volumes:
-            - ./nginx/config/dev.conf:/etc/nginx/nginx.conf:ro
+            - ./infra/nginx/config/dev.conf:/etc/nginx/nginx.conf:ro
         ports:
             - "80:80"
         depends_on:
@@ -55,7 +55,7 @@ services:
             - --web.external-url=/prometheus
             - --web.route-prefix=/prometheus
         volumes:
-            - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+            - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
         ports:
             - "9090:9090"
         depends_on:
@@ -69,7 +69,7 @@ services:
         image: grafana/grafana-oss:latest
         volumes:
             - grafana-data:/var/lib/grafana
-            - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+            - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
         environment:
             - GF_SECURITY_ADMIN_USER=admin
             - GF_SECURITY_ADMIN_PASSWORD=admin
