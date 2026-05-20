@@ -44,12 +44,19 @@ If you haven't built the project yet, you can do so by running:
 bash cmd.sh setup
 ```
 
-Once the setup process is complete, the project will be accessible at `http://localhost/`.
+Once the setup process is complete, the project will be accessible at:
+- **Demo**
+    - URL: `http://localhost/`
+    - Username: `info@example.com`
+    - Password: `M0n0l17h5_5uck5`
 
 Observability services are also started with the project:
 
-- Prometheus: `http://localhost:9090`
-- Grafana: `http://localhost:3000` (`admin` / `admin`)
+- **Prometheus:** `http://localhost/prometheus/`
+- **Grafana:**
+    - URL: `http://localhost/grafana/`
+    - Username: `admin`
+    - Password: `admin`
 
 ### `debug`
 
