@@ -2,7 +2,7 @@
     "system": {
         "lang": "en",
         "name": "Demo",
-        "description": "Demo application of a microservice-based authentication system.",
+        "description": "Demo application of a microservices-based authentication system.",
         "version": "1.0.0",
         "repository": {
             "server": "github.com",
