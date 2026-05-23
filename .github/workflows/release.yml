@@ -1,0 +1,28 @@
+name: Release
+on:
+    push:
+        branches:
+            - main
+permissions:
+    contents: write
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+            - name: Tag Generation
+              id: tag
+              run: |
+                  DATE=$(date +'%Y.%m.%d')
+                  SHA=$(git rev-parse --short HEAD)
+                  TAG="v${DATE}-${SHA}"
+                  echo "tag=$TAG" >> $GITHUB_OUTPUT
+            - name: Git Tag Push
+              run: |
+                  git tag ${{ steps.tag.outputs.tag }}
+                  git push origin ${{ steps.tag.outputs.tag }}
+            - name: GitHub Release Creation
+              uses: softprops/action-gh-release@v2
+              with:
+                  tag_name: ${{ steps.tag.outputs.tag }}
