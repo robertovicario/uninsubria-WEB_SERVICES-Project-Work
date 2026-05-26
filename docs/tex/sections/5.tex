@@ -1,0 +1,286 @@
+% =========================
+% (6)
+% =========================
+
+\section{Demo: Microservices-based Application}
+
+% -------------------------
+
+\begin{frame}{Microservices-based Application}
+
+    This demo showcased a \textbf{Microservices-based} authentication system. Below are the core technologies used to build and deploy the application:
+
+    \begin{itemize}
+        \item \textbf{FastAPI:} A modern Python framework used to build scalable APIs and backend services.
+        \item \textbf{Docker:} A containerization platform used to manage applications consistently across environments.
+        \item \textbf{Nginx:} An open-source web server and reverse proxy used as the API gateway for routing and load balancing.
+        \item \textbf{Render:} A cloud deployment platform used to host the applications in production environments.
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Microservices-based Application}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/1.png}
+        \caption{Architecture of the API gateway and deployed web services.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Get Started}
+
+    Access the application directly at: \href{https://uninsubria-rvicario-ws.onrender.com}{\texttt{\underline{https://uninsubria-rvicario-ws.onrender.com}}}
+
+    \vspace{0.3cm}
+
+    To log in, use the following \textbf{credentials}:
+
+    \begin{itemize}
+        \item \textbf{Username:} \texttt{info@example.com}
+        \item \textbf{Password:} \texttt{M0n0l17h5\_5uck5}
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Get Started}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/2.png}
+        \caption{Overview of the implemented user interfaces.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{FastAPI Implementation}
+
+    FastAPI makes it straightforward to deploy and start web services, where \textbf{each service} corresponds to a \textbf{dedicated application} instance, such as:
+
+    \vspace{0.3cm}
+
+    \begin{itemize}
+        \item[\usebeamertemplate{bibliography item}]
+              \href{https://github.com/robertovicario/uninsubria-WEB_SERVICES/tree/main/backend/auth/main.py}
+              {\texttt{./backend/auth/main.py}}
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    To integrate multiple web services, it is possible to \textbf{directly refer to their endpoints} through standard HTTP interfaces.
+
+    \vspace{0.3cm}
+
+    FastAPI also provides automatic \textbf{OpenAPI documentation} for every deployed instance, accessible through the \texttt{/docs} endpoint.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{FastAPI Implementation}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/3.png}
+        \caption{OpenAPI documentation for the authentication instance.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Docker Containers}
+
+    In the development environment, the application stack is orchestrated through \textbf{Docker Compose}, which coordinates the execution of all services using the same Dockerfiles adopted in production.
+
+    \vspace{0.3cm}
+
+    \begin{itemize}
+        \item[\usebeamertemplate{bibliography item}]
+              \href{https://github.com/robertovicario/uninsubria-WEB_SERVICES/tree/main/docker-compose.yml}
+              {\texttt{./docker-compose.yml}}
+        \item[\usebeamertemplate{bibliography item}]
+              \href{https://github.com/robertovicario/uninsubria-WEB_SERVICES/tree/main/docker/}
+              {\texttt{./docker/Dockerfile.*}}
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    In the production environment, each web service is deployed independently through its dedicated \textbf{Dockerfile}.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Docker Containers}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/4.png}
+        \caption{Docker Compose orchestration and containerized application services.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Nginx Gateway Configuration}
+
+    The production reverse proxy configuration is defined in the following file:
+
+    \vspace{0.3cm}
+
+    \begin{itemize}
+        \item[\usebeamertemplate{bibliography item}]\href{https://github.com/robertovicario/uninsubria-WEB_SERVICES/tree/main/infra/nginx/config/prod.conf}{\texttt{./infra/nginx/config/prod.conf}}
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    An analogous configuration is also available for the development environment:
+
+    \vspace{0.3cm}
+
+    \begin{itemize}
+        \item[\usebeamertemplate{bibliography item}]\href{https://github.com/robertovicario/uninsubria-WEB_SERVICES/tree/main/infra/nginx/config/dev.conf}{\texttt{./infra/nginx/config/dev.conf}}
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    In development mode, service communication relies on Docker Compose internal networking. For this reason, upstream references use \textbf{container names and internal ports} instead of \textbf{publicly exposed URLs}.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Release Workflow}
+
+    To automatically \textbf{generate a new release} and create a corresponding tag for every push to the \texttt{main} branch, we rely on GitHub Actions.
+
+    \vspace{0.3cm}
+
+    The workflow configuration responsible for the release process is defined in the following file:
+
+    \vspace{0.3cm}
+
+    \begin{itemize}
+        \item[\usebeamertemplate{bibliography item}]
+        \href{https://github.com/robertovicario/uninsubria-WEB_SERVICES/tree/main/.github/workflows/release.yml}
+        {\texttt{./.github/workflows/release.yml}}
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Release Workflow}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/5.png}
+        \caption{Release operations executed through the dedicated GitHub Actions workflow.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Render: Commit, Build, and Deploy}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/6.png}
+        \caption{Render deployment workflow from commit to production release.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Web Instances}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/7.png}
+        \caption{Production web services currently running on the server.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Build Filters}
+
+    Build filters define which \textbf{file changes} should trigger an automatic deployment \cite{render_docs}.
+
+    \vspace{0.3cm}
+
+    \textbf{Included Paths:}
+
+    \begin{itemize}
+        \item Changes matching an included path trigger an auto-deploy.
+        \item If no included paths are defined, every file change triggers an auto-deploy unless explicitly ignored.
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    \textbf{Ignored Paths:}
+
+    \begin{itemize}
+        \item Changes matching an ignored path never trigger an auto-deploy.
+        \item Ignored paths always take precedence over included paths.
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Build Filters}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/8.png}
+        \caption{Build filters configured for the authentication instance.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Monitoring Stack}
+
+    The observability stack is currently enabled \textbf{only in the development} environment. Monitoring features can be accessed locally through:
+
+    \begin{itemize}
+        \item \textbf{Prometheus}: \texttt{\href{http://localhost/prometheus}{http://localhost/prometheus}}
+        \item \textbf{Grafana}:
+              \begin{itemize}
+                  \item \textbf{URL:} \texttt{\href{http://localhost/grafana}{http://localhost/grafana}}
+                  \item \textbf{Username:} \texttt{admin}
+                  \item \textbf{Password:} \texttt{admin}
+              \end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Monitoring Stack}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/5/9.png}
+        \caption{Grafana dashboard for monitoring application metrics and services.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------

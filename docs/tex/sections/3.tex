@@ -1,0 +1,266 @@
+% =========================
+% (4)
+% =========================
+
+\section{DevOps of Cloud Native Applications}
+
+% -------------------------
+
+\subsection{DevOps Methodology}
+\begin{frame}{DevOps}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{img/3/1.png}
+        \label{fig:4_1}
+    \end{figure}
+
+    \vspace{0.3cm}
+
+    DevOps is a modern software development approach that combines \textbf{development (Dev)} and \textbf{operations (Ops)} to streamline collaboration, accelerate delivery, and improve software quality \cite{gitlab_devops}.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{DevOps}
+
+    To support the \textbf{development and deployment} of modern scalable applications, a system should address the main phases of the DevOps lifecycle shown in Figure~\ref{fig:4_1}.
+
+    \vspace{0.3cm}
+
+    \textbf{Phases:}
+
+    \begin{itemize}
+        \item \textbf{\color{cyan}{PLAN} →} \textit{Handled by Project Managers}
+        \item \textbf{\color{cyan}{CODE} →} \textbf{Version Control}
+        \item \textbf{\color{cyan}{BUILD} →} \textbf{Containerization}
+        \item \textbf{\color{cyan}{TEST} →} \textit{Carried out by Software Testers}
+        \item \textbf{\color[HTML]{0086FF}{RELEASE} →} \textbf{Continuous Integration (CI)}
+        \item \textbf{\color[HTML]{0086FF}{DEPLOY} →} \textbf{Continuous Delivery (CD)}
+        \item \textbf{\color[HTML]{0086FF}{OPERATE} →} \textbf{Orchestration}
+        \item \textbf{\color[HTML]{0086FF}{MONITOR} →} \textbf{Observability}
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Cloud Native Computing Foundation}
+
+    Building an industrial-grade DevOps application from scratch requires time and advanced expertise. For this reason, \textbf{adopting tools that simplify phase integration} (Figure~\ref{fig:4_1}) improves development quality and supports DevOps best practices.
+
+    \vspace{0.3cm}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/3/2.png}
+    \end{figure}
+
+    \vspace{0.3cm}
+
+    The \textbf{Cloud Native Computing Foundation} promotes the development and adoption of cloud-native technologies, supporting one of the world’s leading open-source ecosystems for modern distributed applications.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Cloud Native Computing Foundation}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/3/3.png}
+        \caption{Some of the most widely used tools in the DevOps landscape.}
+        \label{fig:4_2}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\subsection{Cloud Native Technologies}
+\begin{frame}{DevOps: Code}
+
+    \begin{minipage}{0.68\textwidth}
+
+        \begin{block}{Version Control}
+            A system that manages source code history, collaboration, and change tracking during software development.
+        \end{block}
+
+        \vspace{0.3cm}
+
+        \textbf{Git:}
+
+        \begin{itemize}
+            \item Fast branching and merging for parallel development.
+            \item Distributed workflow with full local repository history.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.28\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.7\linewidth]{img/3/4.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{DevOps: Build}
+
+    \begin{minipage}{0.68\textwidth}
+
+        \begin{block}{Containerization}
+            A technology that packages applications and dependencies into portable and isolated runtime environments.
+        \end{block}
+
+        \vspace{0.3cm}
+
+        \textbf{Docker:}
+
+        \begin{itemize}
+            \item Lightweight containers with consistent execution across environments.
+            \item Simplifies application packaging and dependency management.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.28\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.7\linewidth]{img/3/5.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{DevOps: Release}
+
+    \begin{minipage}{0.68\textwidth}
+
+        \begin{block}{Continuous Integration (CI)}
+            A set of practices that automates application building, testing, and validation through integrated development pipelines.
+        \end{block}
+
+        \vspace{0.3cm}
+
+        \textbf{GitLab:}
+
+        \begin{itemize}
+            \item Automates application build and validation workflows.
+            \item Integrates testing and container image generation into CI pipelines.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.28\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.7\linewidth]{img/3/6.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{DevOps: Deploy}
+
+    \begin{minipage}{0.68\textwidth}
+
+        \begin{block}{Continuous Delivery (CD)}
+            A set of practices and tools that automate application deployment and environment synchronization.
+        \end{block}
+
+        \vspace{0.3cm}
+
+        \textbf{Argo CD:}
+
+        \begin{itemize}
+            \item GitOps-based continuous deployment for Kubernetes applications.
+            \item Synchronizes Git repositories with cluster desired state.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.28\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.7\linewidth]{img/3/7.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{DevOps: Operate}
+
+    \begin{minipage}{0.68\textwidth}
+
+        \begin{block}{Orchestration}
+            A platform layer that automates deployment, scaling, and management of containerized applications.
+        \end{block}
+
+        \vspace{0.3cm}
+
+        \textbf{Kubernetes:}
+
+        \begin{itemize}
+            \item Automatic scaling and scheduling of containers across clusters.
+            \item Self-healing capabilities for resilient applications.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.28\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.7\linewidth]{img/3/8.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{DevOps: Monitor}
+
+    \begin{minipage}{0.68\textwidth}
+
+        \begin{block}{Observability}
+            A set of practices and tools used to monitor system behavior, performance, and reliability through telemetry data.
+        \end{block}
+
+        \vspace{0.3}
+
+        \textbf{Prometheus \& Grafana:}
+
+        \begin{itemize}
+            \item Collects metrics, logs, and traces from applications and infrastructure.
+            \item Supports \textbf{PromQL} \cite{prometheus_querying}, a powerful query language for retrieving and analyzing monitoring data.
+            \item Interactive dashboards for metrics visualization.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.28\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.5\linewidth]{img/3/9.png}
+        \end{figure}
+        \vspace{0.3cm}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.5\linewidth]{img/3/10.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------

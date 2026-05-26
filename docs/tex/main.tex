@@ -1,0 +1,105 @@
+% =========================
+% CLASS
+% =========================
+
+% !TEX program = XeLaTeX
+\documentclass[aspectratio=169]{beamer}
+
+% =========================
+% PACKAGES
+% =========================
+
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{oldgerm}
+\usepackage{uninsubria}
+\usepackage{xcolor}
+
+% =========================
+% STYLES
+% =========================
+
+% Beamer Template
+\setbeamertemplate{bibliography item}[article]
+
+% Theme
+\mcmTheme{uninsubria}
+
+% Title Page
+\title{Microservices}
+\subtitle{Web Service and AI Interfaces}
+\author{Roberto Vicario, 744072}
+\institute{University of Insubria, MSc in Computer Science}
+\date{May 26, 2026}
+
+% Logo
+\titlegraphic{
+    \begin{minipage}{0.20\linewidth}
+        \centering
+        \includegraphics[width=1.25cm]{img/theme/logo-1.png}
+    \end{minipage}
+}
+
+% Section Page
+\AtBeginSection[]{
+    \begin{frame}[plain]
+        \sectionpage
+    \end{frame}
+}
+
+% Subsection Page
+\AtBeginSubsection[]{
+    \begin{frame}[plain]
+        \subsectionpage
+    \end{frame}
+}
+
+% Citation
+\AtEveryCite{\color{mcmPrimary}}
+
+% =========================
+% BIBLIOGRAPHY
+% =========================
+
+\addbibresource{references.bib}
+
+% =========================
+% START DOCUMENT
+% =========================
+
+\begin{document}
+
+% =========================
+% COMPONENTS (INITIAL)
+% =========================
+
+\include{components/titlepage.tex}
+\include{components/toc.tex}
+
+% =========================
+% SECTIONS
+% =========================
+
+\include{sections/1.tex}
+\include{sections/2.tex}
+\include{sections/3.tex}
+\include{sections/4.tex}
+\include{sections/5.tex}
+
+% =========================
+% COMPONENTS (FINAL)
+% =========================
+
+\include{components/closing.tex}
+\include{components/references.tex}
+
+% =========================
+% END DOCUMENT
+% =========================
+
+\end{document}
+
+% -------------------------

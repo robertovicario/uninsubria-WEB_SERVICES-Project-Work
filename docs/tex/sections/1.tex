@@ -1,0 +1,408 @@
+% =========================
+% (1)
+% =========================
+
+\section{Fundamentals}
+
+% -------------------------
+
+\subsection{Architectures}
+\begin{frame}
+
+    \begin{block}{The Problem Statement}\end{block}
+
+    Software systems \textbf{rarely remain as simple as they are on day one}.
+    What works for an application today may become difficult to maintain only a few months later.
+
+    \vspace{0.3cm}
+
+    As projects grow, architectural decisions start affecting:
+
+    \begin{itemize}
+        \item Development speed
+        \item Maintainability
+        \item Scalability
+        \item Team collaboration
+        \item Deployment complexity
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Example: E-commerce Platform}
+
+    Imagine we are building a simplified \textbf{e-commerce platform}:
+
+    \begin{itemize}
+        \item Product catalog
+        \item Shopping cart
+        \item Checkout
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    At the beginning:
+
+    \begin{itemize}
+        \item One small development team
+        \item Few users
+        \item Fast development is more important than scalability
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    At small scale, a \textbf{monolith} is often the right architectural choice.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Monolithic Architectures}
+
+    \begin{minipage}{0.48\textwidth}
+
+        \begin{block}{Monolith}\end{block}
+
+        \begin{itemize}
+            \item Monolithic architecture is a software design approach in which all application components are tightly integrated into a \textbf{single codebase} and deployed as one unit.
+            \item \textbf{Business logic, user interface, and data access layers} are packaged and executed together within the same application.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.7\linewidth]{img/1/1.png}
+            \caption{\cite{newman2021building}}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{The App Starts Growing}
+
+    The platform becomes more complex:
+
+    \begin{itemize}
+        \item Product reviews
+        \item Recommendations
+        \item Shipment tracking
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    The development team also grows, and problems start emerging:
+
+    \begin{itemize}
+        \item Increasing coupling
+        \item Slower deployments
+        \item Harder maintenance
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    The application is reorganized into well-defined \textbf{internal modules}.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Modular Monolithic Architectures}
+
+    \begin{minipage}{0.48\textwidth}
+
+        \begin{block}{Modular Monolith}\end{block}
+
+        \begin{itemize}
+            \item A modular monolith keeps the application deployed as a \textbf{single unit}, but internally separates functionality into \textbf{well-defined modules}.
+            \item Each module encapsulates its own business logic and communicates through \textbf{clear interfaces}.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.7\linewidth]{img/1/2.png}
+            \caption{\cite{newman2021building}}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Scaling to Millions of Users}
+
+    The platform is now operating at global scale:
+
+    \begin{itemize}
+        \item Deploying the entire application for a small change becomes risky and slows down development
+        \item Failures in one component should not impact the entire platform
+        \item Some services require specialized infrastructure and technologies (e.g., machine learning pipelines, event streaming, caching)
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    To address these challenges, the architecture evolves into a
+    \textbf{microservices-based system}.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Microservices Architectures}
+
+    \begin{minipage}{0.48\textwidth}
+
+        \begin{block}{Microservices}\end{block}
+
+        \begin{itemize}
+            \item Microservices architecture structures an application as a collection of \textbf{small, autonomous services}.
+            \item Each service focuses on a \textbf{single business capability} and can be developed, deployed, and scaled independently.
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.9\linewidth]{img/1/3.png}
+            \caption{\cite{newman2021building}}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Monoliths vs. Microservices}
+
+    \begin{minipage}{0.48\textwidth}
+
+        \begin{exampleblock}{Monolith is easier to develop and deploy at small scale}\end{exampleblock}
+        \begin{exampleblock}{Microservices are independently scalable and deployable}\end{exampleblock}
+        \begin{exampleblock}{Microservices are better suited for large teams and evolving systems}\end{exampleblock}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+
+        \begin{alertblock}{Monolith is harder to maintain as coupling and codebase size increase}\end{alertblock}
+        \begin{alertblock}{Microservices are operationally more complex due to distributed infrastructure}\end{alertblock}
+        \begin{alertblock}{Both architectures require careful design to avoid scalability and maintenance issues}\end{alertblock}
+
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\subsection{Design Patterns}
+\begin{frame}
+
+    \begin{block}{Overview}\end{block}
+
+    \begin{itemize}
+        \item Design patterns provide \textbf{reusable solutions for common problems} in distributed systems.
+
+              \vspace{0.3cm}
+
+        \item They help improve \textbf{scalability, reliability, communication, and system management}.
+
+              \vspace{0.3cm}
+
+        \item In this section, we explore some widely adopted patterns used in modern \textbf{cloud-native architectures}.
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Container}
+
+    \begin{minipage}{0.28\textwidth}
+
+        The container pattern \textbf{packages an application together with its dependencies} and runtime environment into an isolated and portable unit.
+
+        \vspace{0.3cm}
+
+        \textbf{Docker} is one of the popular tool that uses container pattern.
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth]{img/1/4.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Sidecar}
+
+    \begin{minipage}{0.28\textwidth}
+
+        The sidecar pattern runs an \textbf{additional container alongside the main application to handle tasks} such as logging, monitoring, security, or networking.
+
+        \vspace{0.3cm}
+
+        \textbf{Kubernetes} is one of the popular tool that uses sidecar pattern.
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth]{img/1/5.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Service Mesh}
+
+    \begin{minipage}{0.28\textwidth}
+
+        A service mesh \textbf{manages communication between services}, providing features such as traffic routing, monitoring, security, and reliability.
+
+        \vspace{0.3cm}
+
+        \textbf{Istio} is one of the popular tool that uses service mesh pattern.
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth]{img/1/6.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{API Gateway}
+
+    \begin{minipage}{0.28\textwidth}
+
+        The API gateway pattern provides a \textbf{single entry point for client requests}, handling routing, authentication, load balancing, and rate limiting.
+
+        \vspace{0.3cm}
+
+        \textbf{Nginx} is one of the popular tool that uses API gateway pattern.
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth]{img/1/7.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Publish-Subscribe}
+
+    \begin{minipage}{0.28\textwidth}
+
+        The publish-subscribe pattern enables \textbf{asynchronous communication between services} through messages exchanged via a broker.
+
+        \vspace{0.3cm}
+
+        \textbf{RabbitMQ / Kafka} are among the popular tools for publish-subscribe pattern.
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\linewidth]{img/1/8.png}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\subsection{Design Principles}
+\begin{frame}
+
+    \begin{block}{Overview}\end{block}
+
+    \begin{itemize}
+        \item The experience and vision of software experts often shape the way modern distributed systems are designed.\vspace{0.3cm}
+
+        \item In this section, we present a few insights and principles that help better understand the philosophy behind scalable and cloud-native architectures.
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{The Honeycomb Analogy}
+
+    \begin{minipage}{0.48\textwidth}
+
+        In the real world, bees build a honeycomb by aligning hexagonal wax cells \cite{rajesh_spring}. They \textbf{start small, using different materials} to build the cells. Each cell in the honeycomb is \textbf{independent but also integrated} with other cells.
+
+        \vspace{0.3cm}
+
+        As in a honeycomb, every component can \textbf{evolve separately} while still contributing to the stability and cohesion of the entire system.
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=0.7\linewidth]{img/1/9.png}
+            \caption{\cite{newman2021building}}
+        \end{figure}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Organizations Become Architecture}
+
+    \LARGE
+    \begin{quote}
+        \begin{center}
+            Organizations which design systems are constrained to produce designs which are copies of the communication structures of these organizations.\\
+            \vspace{0.3cm}
+            \textbf{-- Melvin Conway}
+        \end{center}
+    \end{quote}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Team Size}
+
+    \huge
+    \begin{quote}
+        \begin{center}
+            A team should be small enough that it can be fed with two pizzas.\\
+            \vspace{0.3cm}
+            \textbf{-- Jeff Bezos}
+        \end{center}
+    \end{quote}
+
+\end{frame}
+
+% -------------------------

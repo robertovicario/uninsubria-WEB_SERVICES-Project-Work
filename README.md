@@ -18,7 +18,7 @@ You can easily download the presented seminar and its demo project below, rememb
 
 ## Seminar
 
-| <a href="https://raw.githubusercontent.com/robertovicario/uninsubria-WEB_SERVICES/main/dist/Seminar__Microservice_Architectures.pdf"><img src="docs/img/seminar.png" alt="seminar" height="256"></a> |
+| <a href="https://raw.githubusercontent.com/robertovicario/uninsubria-WEB_SERVICES/main/docs/dist/Seminar__Microservices.pdf"><img src="docs/img/seminar.png" alt="seminar" height="256"></a> |
 | :--: |
 | **Seminar: Microservice Architectures** |
 

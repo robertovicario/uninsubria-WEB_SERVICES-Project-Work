@@ -1,0 +1,116 @@
+% =========================
+% (3)
+% =========================
+
+\section{Nanoservices}
+
+% -------------------------
+
+\begin{frame}{What are Nanoservices?}
+
+    \begin{block}{Nanoservices}
+        Nanoservices are \textbf{extremely small and specialized services} designed to execute a single business capability or computational task.
+    \end{block}
+
+    \vspace{0.3cm}
+
+    \textbf{Use Cases:}
+
+    \begin{itemize}
+        \item Event processing
+        \item API integrations
+        \item Background jobs
+        \item AI inference endpoints
+        \item Serverless functions
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{What are Nanoservices?}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/2/1.png}
+        \caption{Architectural evolution from monolithic systems to serverless nanoservices.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Serverless Computing}
+
+    Serverless computing is a cloud execution model where \textbf{infrastructure management is delegated} to the cloud provider.
+
+    \vspace{0.3cm}
+
+    Developers focus only on application logic, while the platform automatically manages:
+
+    \begin{itemize}
+        \item Resource provisioning
+        \item Automatic scaling
+        \item Load balancing
+        \item Availability
+        \item Runtime management
+    \end{itemize}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Function as a Service (FaaS)}
+
+    Function as a Service (FaaS) is a serverless model in which applications are
+    \textbf{deployed as independent functions} triggered by events.
+
+    \vspace{0.3cm}
+
+    \textbf{Triggers:}
+
+    \begin{itemize}
+        \item HTTP requests
+        \item Database updates
+        \item Message queues
+        \item File uploads
+        \item Scheduled tasks
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    Popular platforms include \textbf{AWS Lambda, Google Cloud Functions, Azure Functions}.
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Function as a Service (FaaS)}
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{img/2/2.png}
+        \caption{Example of a serverless FaaS architecture on AWS.}
+    \end{figure}
+
+\end{frame}
+
+% -------------------------
+
+\begin{frame}{Advantages \& Challenges}
+
+    \begin{minipage}{0.48\textwidth}
+        \begin{exampleblock}{Fine-grained services improve scalability and agility}\end{exampleblock}
+        \begin{exampleblock}{Independent deployment accelerates development cycles}\end{exampleblock}
+        \begin{exampleblock}{Cloud-native integration simplifies elastic execution}\end{exampleblock}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \begin{alertblock}{Service distribution increases operational complexity}\end{alertblock}
+        \begin{alertblock}{Observability and debugging become more difficult}\end{alertblock}
+        \begin{alertblock}{Inter-service communication introduces network overhead}\end{alertblock}
+    \end{minipage}
+
+\end{frame}
+
+% -------------------------
